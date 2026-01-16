@@ -1,0 +1,396 @@
+{
+  "@@locale": "en",
+  
+  "appTitle": "Phantom Posture",
+  "@appTitle": {
+    "description": "The application title"
+  },
+
+  "hello": "Hello!",
+  "@hello": {
+    "description": "Greeting"
+  },
+
+  "howIsYourPosture": "How's your posture?",
+  "@howIsYourPosture": {
+    "description": "Dashboard greeting question"
+  },
+
+  "settings": "Settings",
+  "@settings": {
+    "description": "Settings page title"
+  },
+
+  "skip": "Skip",
+  "@skip": {
+    "description": "Button to skip onboarding"
+  },
+
+  "next": "Next",
+  "@next": {
+    "description": "Next button"
+  },
+
+  "start": "Start",
+  "@start": {
+    "description": "Start button"
+  },
+
+  "onboardingTitle1": "Your posture matters",
+  "@onboardingTitle1": {
+    "description": "Onboarding step 1 title"
+  },
+
+  "onboardingDesc1": "Sitting for long periods can cause pain and fatigue.",
+  "@onboardingDesc1": {
+    "description": "Onboarding step 1 description"
+  },
+
+  "onboardingTitle2": "Smart reminders",
+  "@onboardingTitle2": {
+    "description": "Onboarding step 2 title"
+  },
+
+  "onboardingDesc2": "Gentle notifications to help you straighten up.",
+  "@onboardingDesc2": {
+    "description": "Onboarding step 2 description"
+  },
+
+  "onboardingTitle3": "Less over time",
+  "@onboardingTitle3": {
+    "description": "Onboarding step 3 title"
+  },
+
+  "onboardingDesc3": "The more you progress, the fewer reminders you receive.",
+  "@onboardingDesc3": {
+    "description": "Onboarding step 3 description"
+  },
+
+  "onboardingTitle4": "You stay in control",
+  "@onboardingTitle4": {
+    "description": "Onboarding step 4 title"
+  },
+
+  "onboardingDesc4": "You can adjust or stop reminders at any time.",
+  "@onboardingDesc4": {
+    "description": "Onboarding step 4 description"
+  },
+
+  "chooseYourRhythm": "Choose your rhythm",
+  "@chooseYourRhythm": {
+    "description": "Rhythm selection page title"
+  },
+
+  "chooseRhythmDescription": "You can always change it in settings.",
+  "@chooseRhythmDescription": {
+    "description": "Rhythm selection page description"
+  },
+
+  "rhythmSoft": "Soft",
+  "@rhythmSoft": {
+    "description": "Soft rhythm"
+  },
+
+  "rhythmNormal": "Normal",
+  "@rhythmNormal": {
+    "description": "Normal rhythm"
+  },
+
+  "rhythmIntensive": "Intensive",
+  "@rhythmIntensive": {
+    "description": "Intensive rhythm"
+  },
+
+  "rhythmCustom": "Custom",
+  "@rhythmCustom": {
+    "description": "Custom rhythm"
+  },
+
+  "remindersPerDay": "{count} reminders per day",
+  "@remindersPerDay": {
+    "description": "Number of reminders per day",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "customRemindersPerDay": "Custom number",
+  "@customRemindersPerDay": {
+    "description": "Custom rhythm description"
+  },
+
+  "daysSinceStart": "Days since start",
+  "@daysSinceStart": {
+    "description": "Label for number of days"
+  },
+
+  "todayReminders": "Today's reminders",
+  "@todayReminders": {
+    "description": "Label for today's reminders"
+  },
+
+  "currentRhythm": "Current rhythm",
+  "@currentRhythm": {
+    "description": "Label for current rhythm"
+  },
+
+  "notifications": "Notifications",
+  "@notifications": {
+    "description": "Notifications section"
+  },
+
+  "currentRhythmLabel": "Current rhythm",
+  "@currentRhythmLabel": {
+    "description": "Current rhythm label"
+  },
+
+  "changeRhythm": "Change rhythm",
+  "@changeRhythm": {
+    "description": "Action to change rhythm"
+  },
+
+  "soundEnabled": "Sound enabled",
+  "@soundEnabled": {
+    "description": "Notification sound enabled"
+  },
+
+  "vibrationEnabled": "Vibration enabled",
+  "@vibrationEnabled": {
+    "description": "Notification vibration enabled"
+  },
+
+  "silentMode": "Silent mode",
+  "@silentMode": {
+    "description": "Silent mode"
+  },
+
+  "silentModeDescription": "No notifications during these hours",
+  "@silentModeDescription": {
+    "description": "Silent mode description"
+  },
+
+  "rhythmChanged": "Rhythm changed: {rhythm}",
+  "@rhythmChanged": {
+    "description": "Rhythm change confirmation message",
+    "placeholders": {
+      "rhythm": {
+        "type": "String"
+      }
+    }
+  },
+
+  "silentModeSchedule": "Silent mode: {start}h - {end}h",
+  "@silentModeSchedule": {
+    "description": "Silent mode schedule",
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "end": {
+        "type": "int"
+      }
+    }
+  },
+
+  "selectRhythm": "Select a rhythm",
+  "@selectRhythm": {
+    "description": "Rhythm selection title"
+  },
+
+  "confirm": "Confirm",
+  "@confirm": {
+    "description": "Confirmation button"
+  },
+
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Cancel button"
+  },
+
+  "customCountDialogTitle": "Reminders per day",
+  "@customCountDialogTitle": {
+    "description": "Custom dialog title"
+  },
+
+  "customCountDialogDescription": "How often do you want to be reminded?",
+  "@customCountDialogDescription": {
+    "description": "Custom dialog description"
+  },
+
+  "configureSilentMode": "Configure silent mode",
+  "@configureSilentMode": {
+    "description": "Action to configure silent mode"
+  },
+
+  "silentModeStart": "Silent mode start",
+  "@silentModeStart": {
+    "description": "Silent mode start time"
+  },
+
+  "silentModeEnd": "Silent mode end",
+  "@silentModeEnd": {
+    "description": "Silent mode end time"
+  },
+
+  "days": "Days",
+  "@days": {
+    "description": "Days label"
+  },
+
+  "rhythm": "Rhythm",
+  "@rhythm": {
+    "description": "Rhythm label"
+  },
+
+  "didYouKnow": "Did you know?",
+  "@didYouKnow": {
+    "description": "Info section title"
+  },
+
+  "postureInfo": "Good posture improves breathing and reduces fatigue.",
+  "@postureInfo": {
+    "description": "Posture information"
+  },
+
+  "rhythmSoftDescription": "Balanced, recommended",
+  "@rhythmSoftDescription": {
+    "description": "Soft rhythm description"
+  },
+
+  "rhythmNormalDescription": "Few reminders, very discreet",
+  "@rhythmNormalDescription": {
+    "description": "Normal rhythm description"
+  },
+
+  "rhythmIntensiveDescription": "Fast learning",
+  "@rhythmIntensiveDescription": {
+    "description": "Intensive rhythm description"
+  },
+
+  "rhythmCustomDescription": "Define your own rhythm",
+  "@rhythmCustomDescription": {
+    "description": "Custom rhythm description"
+  },
+
+  "toBeConfigured": "To be configured",
+  "@toBeConfigured": {
+    "description": "To be configured text"
+  },
+
+  "continueButton": "Continue",
+  "@continueButton": {
+    "description": "Continue button"
+  },
+
+  "notificationSound": "Notification sound",
+  "@notificationSound": {
+    "description": "Notification sound"
+  },
+
+  "notificationSoundActive": "Active",
+  "@notificationSoundActive": {
+    "description": "Sound active"
+  },
+
+  "vibration": "Vibration",
+  "@vibration": {
+    "description": "Vibration"
+  },
+
+  "vibrationActive": "Active",
+  "@vibrationActive": {
+    "description": "Vibration active"
+  },
+
+  "language": "Language",
+  "@language": {
+    "description": "Language section"
+  },
+
+  "appLanguage": "App language",
+  "@appLanguage": {
+    "description": "App language"
+  },
+
+  "languageSystem": "System",
+  "@languageSystem": {
+    "description": "System language"
+  },
+
+  "languageFrench": "Français",
+  "@languageFrench": {
+    "description": "French"
+  },
+
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "English"
+  },
+
+  "information": "Information",
+  "@information": {
+    "description": "Information section"
+  },
+
+  "about": "About",
+  "@about": {
+    "description": "About"
+  },
+
+  "version": "Version {version}",
+  "@version": {
+    "description": "Version number",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+
+  "chooseLanguage": "Choose language",
+  "@chooseLanguage": {
+    "description": "Language selector title"
+  },
+
+  "systemLanguage": "System language",
+  "@systemLanguage": {
+    "description": "System language option"
+  },
+
+  "useDeviceLanguage": "Use your device language",
+  "@useDeviceLanguage": {
+    "description": "System language option description"
+  },
+
+  "languageChanged": "Language changed successfully",
+  "@languageChanged": {
+    "description": "Language change success message"
+  },
+
+  "recommended": "Recommended",
+  "@recommended": {
+    "description": "Recommended badge"
+  },
+
+  "plannedReminders": "planned reminders",
+  "@plannedReminders": {
+    "description": "Planned reminders text"
+  },
+
+  "today": "Today",
+  "@today": {
+    "description": "Today"
+  },
+
+  "yourStats": "Your statistics",
+  "@yourStats": {
+    "description": "Statistics title"
+  },
+
+  "notificationRhythm": "Reminder rhythm",
+  "@notificationRhythm": {
+    "description": "Reminder rhythm"
+  }
+}

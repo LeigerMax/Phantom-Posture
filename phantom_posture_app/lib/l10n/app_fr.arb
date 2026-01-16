@@ -1,0 +1,396 @@
+{
+  "@@locale": "fr",
+  
+  "appTitle": "Phantom Posture",
+  "@appTitle": {
+    "description": "Le titre de l'application"
+  },
+
+  "hello": "Bonjour !",
+  "@hello": {
+    "description": "Salutation"
+  },
+
+  "howIsYourPosture": "Comment va ta posture ?",
+  "@howIsYourPosture": {
+    "description": "Question d'accueil du dashboard"
+  },
+
+  "settings": "Paramètres",
+  "@settings": {
+    "description": "Titre de la page paramètres"
+  },
+
+  "skip": "Passer",
+  "@skip": {
+    "description": "Bouton pour passer l'onboarding"
+  },
+
+  "next": "Suivant",
+  "@next": {
+    "description": "Bouton suivant"
+  },
+
+  "start": "Commencer",
+  "@start": {
+    "description": "Bouton pour démarrer"
+  },
+
+  "onboardingTitle1": "Ta posture compte",
+  "@onboardingTitle1": {
+    "description": "Titre étape 1 onboarding"
+  },
+
+  "onboardingDesc1": "Rester assis longtemps peut provoquer douleurs et fatigue.",
+  "@onboardingDesc1": {
+    "description": "Description étape 1 onboarding"
+  },
+
+  "onboardingTitle2": "Rappels intelligents",
+  "@onboardingTitle2": {
+    "description": "Titre étape 2 onboarding"
+  },
+
+  "onboardingDesc2": "Des notifications légères pour t'aider à te redresser.",
+  "@onboardingDesc2": {
+    "description": "Description étape 2 onboarding"
+  },
+
+  "onboardingTitle3": "Moins avec le temps",
+  "@onboardingTitle3": {
+    "description": "Titre étape 3 onboarding"
+  },
+
+  "onboardingDesc3": "Plus tu progresses, moins tu reçois de rappels.",
+  "@onboardingDesc3": {
+    "description": "Description étape 3 onboarding"
+  },
+
+  "onboardingTitle4": "Tu gardes le contrôle",
+  "@onboardingTitle4": {
+    "description": "Titre étape 4 onboarding"
+  },
+
+  "onboardingDesc4": "Tu peux ajuster ou arrêter les rappels à tout moment.",
+  "@onboardingDesc4": {
+    "description": "Description étape 4 onboarding"
+  },
+
+  "chooseYourRhythm": "Choisis ton rythme",
+  "@chooseYourRhythm": {
+    "description": "Titre de la page de sélection du rythme"
+  },
+
+  "chooseRhythmDescription": "Tu pourras toujours le changer dans les paramètres.",
+  "@chooseRhythmDescription": {
+    "description": "Description de la page de sélection du rythme"
+  },
+
+  "rhythmSoft": "Soft",
+  "@rhythmSoft": {
+    "description": "Rythme doux"
+  },
+
+  "rhythmNormal": "Normal",
+  "@rhythmNormal": {
+    "description": "Rythme normal"
+  },
+
+  "rhythmIntensive": "Intensif",
+  "@rhythmIntensive": {
+    "description": "Rythme intensif"
+  },
+
+  "rhythmCustom": "Personnalisé",
+  "@rhythmCustom": {
+    "description": "Rythme personnalisé"
+  },
+
+  "remindersPerDay": "{count} rappels par jour",
+  "@remindersPerDay": {
+    "description": "Nombre de rappels par jour",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "customRemindersPerDay": "Nombre personnalisé",
+  "@customRemindersPerDay": {
+    "description": "Description du rythme personnalisé"
+  },
+
+  "daysSinceStart": "Jours depuis le début",
+  "@daysSinceStart": {
+    "description": "Label pour le nombre de jours"
+  },
+
+  "todayReminders": "Rappels aujourd'hui",
+  "@todayReminders": {
+    "description": "Label pour les rappels du jour"
+  },
+
+  "currentRhythm": "Rythme actuel",
+  "@currentRhythm": {
+    "description": "Label pour le rythme actuel"
+  },
+
+  "notifications": "Notifications",
+  "@notifications": {
+    "description": "Section notifications"
+  },
+
+  "currentRhythmLabel": "Rythme actuel",
+  "@currentRhythmLabel": {
+    "description": "Label du rythme actuel"
+  },
+
+  "changeRhythm": "Changer le rythme",
+  "@changeRhythm": {
+    "description": "Action de changer le rythme"
+  },
+
+  "soundEnabled": "Son activé",
+  "@soundEnabled": {
+    "description": "Son des notifications activé"
+  },
+
+  "vibrationEnabled": "Vibration activée",
+  "@vibrationEnabled": {
+    "description": "Vibration des notifications activée"
+  },
+
+  "silentMode": "Mode silencieux",
+  "@silentMode": {
+    "description": "Mode silencieux"
+  },
+
+  "silentModeDescription": "Pas de notifications pendant ces heures",
+  "@silentModeDescription": {
+    "description": "Description du mode silencieux"
+  },
+
+  "rhythmChanged": "Rythme changé : {rhythm}",
+  "@rhythmChanged": {
+    "description": "Message de confirmation changement de rythme",
+    "placeholders": {
+      "rhythm": {
+        "type": "String"
+      }
+    }
+  },
+
+  "silentModeSchedule": "Mode silencieux : {start}h - {end}h",
+  "@silentModeSchedule": {
+    "description": "Horaires du mode silencieux",
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "end": {
+        "type": "int"
+      }
+    }
+  },
+
+  "selectRhythm": "Sélectionne un rythme",
+  "@selectRhythm": {
+    "description": "Titre de la sélection du rythme"
+  },
+
+  "confirm": "Confirmer",
+  "@confirm": {
+    "description": "Bouton de confirmation"
+  },
+
+  "cancel": "Annuler",
+  "@cancel": {
+    "description": "Bouton d'annulation"
+  },
+
+  "customCountDialogTitle": "Nombre de rappels par jour",
+  "@customCountDialogTitle": {
+    "description": "Titre du dialogue personnalisé"
+  },
+
+  "customCountDialogDescription": "Combien de fois veux-tu être rappelé ?",
+  "@customCountDialogDescription": {
+    "description": "Description du dialogue personnalisé"
+  },
+
+  "configureSilentMode": "Configurer mode silencieux",
+  "@configureSilentMode": {
+    "description": "Action de configurer le mode silencieux"
+  },
+
+  "silentModeStart": "Début du mode silencieux",
+  "@silentModeStart": {
+    "description": "Heure de début du mode silencieux"
+  },
+
+  "silentModeEnd": "Fin du mode silencieux",
+  "@silentModeEnd": {
+    "description": "Heure de fin du mode silencieux"
+  },
+
+  "days": "Jours",
+  "@days": {
+    "description": "Label jours"
+  },
+
+  "rhythm": "Rythme",
+  "@rhythm": {
+    "description": "Label rythme"
+  },
+
+  "didYouKnow": "Le saviez-vous ?",
+  "@didYouKnow": {
+    "description": "Titre section info"
+  },
+
+  "postureInfo": "Une bonne posture améliore la respiration et réduit la fatigue.",
+  "@postureInfo": {
+    "description": "Information sur la posture"
+  },
+
+  "rhythmSoftDescription": "Équilibré, recommandé",
+  "@rhythmSoftDescription": {
+    "description": "Description du rythme doux"
+  },
+
+  "rhythmNormalDescription": "Peu de rappels, très discret",
+  "@rhythmNormalDescription": {
+    "description": "Description du rythme normal"
+  },
+
+  "rhythmIntensiveDescription": "Apprentissage rapide",
+  "@rhythmIntensiveDescription": {
+    "description": "Description du rythme intensif"
+  },
+
+  "rhythmCustomDescription": "Définis ton propre rythme",
+  "@rhythmCustomDescription": {
+    "description": "Description du rythme personnalisé"
+  },
+
+  "toBeConfigured": "À configurer",
+  "@toBeConfigured": {
+    "description": "Texte à configurer"
+  },
+
+  "continueButton": "Continuer",
+  "@continueButton": {
+    "description": "Bouton continuer"
+  },
+
+  "notificationSound": "Son des notifications",
+  "@notificationSound": {
+    "description": "Son des notifications"
+  },
+
+  "notificationSoundActive": "Activé",
+  "@notificationSoundActive": {
+    "description": "Son activé"
+  },
+
+  "vibration": "Vibration",
+  "@vibration": {
+    "description": "Vibration"
+  },
+
+  "vibrationActive": "Activée",
+  "@vibrationActive": {
+    "description": "Vibration activée"
+  },
+
+  "language": "Langue",
+  "@language": {
+    "description": "Section langue"
+  },
+
+  "appLanguage": "Langue de l'application",
+  "@appLanguage": {
+    "description": "Langue de l'application"
+  },
+
+  "languageSystem": "Système",
+  "@languageSystem": {
+    "description": "Langue système"
+  },
+
+  "languageFrench": "Français",
+  "@languageFrench": {
+    "description": "Français"
+  },
+
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Anglais"
+  },
+
+  "information": "Informations",
+  "@information": {
+    "description": "Section informations"
+  },
+
+  "about": "À propos",
+  "@about": {
+    "description": "À propos"
+  },
+
+  "version": "Version {version}",
+  "@version": {
+    "description": "Numéro de version",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+
+  "chooseLanguage": "Choisir la langue",
+  "@chooseLanguage": {
+    "description": "Titre sélecteur de langue"
+  },
+
+  "systemLanguage": "Langue du système",
+  "@systemLanguage": {
+    "description": "Option langue système"
+  },
+
+  "useDeviceLanguage": "Utiliser la langue de votre appareil",
+  "@useDeviceLanguage": {
+    "description": "Description option langue système"
+  },
+
+  "languageChanged": "Langue changée avec succès",
+  "@languageChanged": {
+    "description": "Message succès changement langue"
+  },
+
+  "recommended": "Recommandé",
+  "@recommended": {
+    "description": "Badge recommandé"
+  },
+
+  "plannedReminders": "rappels planifiés",
+  "@plannedReminders": {
+    "description": "Texte rappels planifiés"
+  },
+
+  "today": "Aujourd'hui",
+  "@today": {
+    "description": "Aujourd'hui"
+  },
+
+  "yourStats": "Tes statistiques",
+  "@yourStats": {
+    "description": "Titre statistiques"
+  },
+
+  "notificationRhythm": "Rythme des rappels",
+  "@notificationRhythm": {
+    "description": "Rythme des rappels"
+  }
+}
