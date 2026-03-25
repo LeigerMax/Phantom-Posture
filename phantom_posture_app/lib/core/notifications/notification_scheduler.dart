@@ -91,10 +91,11 @@ class NotificationScheduler {
           title: message['title']!,
           body: message['body']!,
           scheduledDate: scheduledTime,
+          repeatDaily: true,
         );
       }
 
-      print('✅ ${count} notifications planifiées avec succès');
+      print('✅ $count notifications planifiées avec succès');
       return true;
     } catch (e) {
       print('❌ Erreur lors du scheduling: $e');

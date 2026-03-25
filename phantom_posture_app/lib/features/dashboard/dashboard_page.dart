@@ -4,6 +4,7 @@ import '../../core/storage/local_storage.dart';
 import '../../models/user_progress.dart';
 import '../../models/notification_rhythm.dart';
 import '../../core/notifications/notification_strategy.dart';
+import '../../core/notifications/notification_scheduler.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -26,6 +27,9 @@ class _DashboardPageState extends State<DashboardPage> {
   Future<void> _loadData() async {
     final progress = await LocalStorage.loadProgress();
     final rhythm = await LocalStorage.loadRhythm();
+
+    // Re-planifier les notifications avec les règles à jour au démarrage de l'app
+    await NotificationScheduler.scheduleDay(progress);
 
     setState(() {
       _progress = progress;

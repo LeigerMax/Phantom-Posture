@@ -258,11 +258,13 @@ class _RhythmOption extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return GestureDetector(
-      onTap: onTap,
+    return Semantics(
+      button: true,
+      selected: isSelected,
+      label: '$title, $subtitle',
+      hint: onTap != null ? 'Appuyez pour sélectionner ce rythme' : 'Chargement...',
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           color: isSelected
               ? colorScheme.primaryContainer
@@ -275,7 +277,14 @@ class _RhythmOption extends StatelessWidget {
             width: isSelected ? 2 : 1,
           ),
         ),
-        child: Row(
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(16),
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Row(
           children: [
             // Icône
             Container(
@@ -283,7 +292,7 @@ class _RhythmOption extends StatelessWidget {
               height: 56,
               decoration: BoxDecoration(
                 color: isSelected
-                    ? colorScheme.primary.withOpacity(0.2)
+                    ? colorScheme.primary.withValues(alpha: 0.2)
                     : colorScheme.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -368,6 +377,9 @@ class _RhythmOption extends StatelessWidget {
             if (isSelected)
               Icon(Icons.check_circle, color: colorScheme.primary, size: 28),
           ],
+        ),
+            ),
+          ),
         ),
       ),
     );

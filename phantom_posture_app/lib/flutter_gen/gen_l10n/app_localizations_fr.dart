@@ -1,4 +1,8 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
 
 /// The translations for French (`fr`).
 class AppLocalizationsFr extends AppLocalizations {
@@ -224,6 +228,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get useDeviceLanguage => 'Utiliser la langue de votre appareil';
 
   @override
+  String get useDeviceTheme => 'Utiliser l\'apparence de votre appareil';
+
+  @override
   String get languageChanged => 'Langue changée avec succès';
 
   @override
@@ -240,4 +247,38 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get notificationRhythm => 'Rythme des rappels';
+
+  @override
+  String get resetProgress => 'Remettre le compteur à zéro';
+
+  @override
+  String get resetProgressConfirmTitle => 'Remettre à zéro ?';
+
+  @override
+  String get resetProgressConfirmDescription =>
+      'Ton parcours recommencera au jour 1. Ton rythme actuel sera conservé.';
+
+  @override
+  String get progressResetSuccess => 'Compteur remis à zéro';
+
+  @override
+  String get theme => 'Thème';
+
+  @override
+  String get themeMode => 'Mode d\'affichage';
+
+  @override
+  String get themeSystem => 'Système';
+
+  @override
+  String get themeLight => 'Clair';
+
+  @override
+  String get themeDark => 'Sombre';
+
+  @override
+  String get testNotificationTitle => 'Tester les notifications';
+
+  @override
+  String get testNotificationDescription => 'Envoie une notification immédiate';
 }

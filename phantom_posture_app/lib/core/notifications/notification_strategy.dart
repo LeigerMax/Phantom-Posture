@@ -23,11 +23,11 @@ class NotificationStrategy {
         break;
     }
 
-    // Décroissance progressive
-    if (daysSinceStart > 21) {
+    // Décroissance progressive après 1 mois (30 jours) pour habituer l'utilisateur
+    if (daysSinceStart > 60) {
       return (base * 0.25).round().clamp(1, base);
     }
-    if (daysSinceStart > 7) {
+    if (daysSinceStart > 30) {
       return (base * 0.6).round().clamp(1, base);
     }
 

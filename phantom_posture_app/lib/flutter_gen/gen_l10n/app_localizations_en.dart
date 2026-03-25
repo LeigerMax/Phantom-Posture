@@ -1,4 +1,8 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
 
 /// The translations for English (`en`).
 class AppLocalizationsEn extends AppLocalizations {
@@ -222,6 +226,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get useDeviceLanguage => 'Use your device language';
 
   @override
+  String get useDeviceTheme => 'Use device appearance';
+
+  @override
   String get languageChanged => 'Language changed successfully';
 
   @override
@@ -238,4 +245,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationRhythm => 'Reminder rhythm';
+
+  @override
+  String get resetProgress => 'Reset progress';
+
+  @override
+  String get resetProgressConfirmTitle => 'Reset progress?';
+
+  @override
+  String get resetProgressConfirmDescription =>
+      'This will restart your journey from day 1. Your customized rhythm will be kept.';
+
+  @override
+  String get progressResetSuccess => 'Counter reset to zero';
+
+  @override
+  String get theme => 'Theme';
+
+  @override
+  String get themeMode => 'Appearance';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get testNotificationTitle => 'Test notifications';
+
+  @override
+  String get testNotificationDescription => 'Sends an immediate notification';
 }

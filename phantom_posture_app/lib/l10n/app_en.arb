@@ -364,6 +364,11 @@
     "description": "System language option description"
   },
 
+  "useDeviceTheme": "Use device appearance",
+  "@useDeviceTheme": {
+    "description": "Description option system theme"
+  },
+
   "languageChanged": "Language changed successfully",
   "@languageChanged": {
     "description": "Language change success message"
@@ -392,5 +397,60 @@
   "notificationRhythm": "Reminder rhythm",
   "@notificationRhythm": {
     "description": "Reminder rhythm"
+  },
+
+  "resetProgress": "Reset progress",
+  "@resetProgress": {
+    "description": "Button to reset user progress to day 1"
+  },
+
+  "resetProgressConfirmTitle": "Reset progress?",
+  "@resetProgressConfirmTitle": {
+    "description": "Title for the progress reset confirmation dialog"
+  },
+
+  "resetProgressConfirmDescription": "This will restart your journey from day 1. Your customized rhythm will be kept.",
+  "@resetProgressConfirmDescription": {
+    "description": "Description for the progress reset confirmation dialog"
+  },
+
+  "progressResetSuccess": "Counter reset to zero",
+  "@progressResetSuccess": {
+    "description": "Success message when progress is reset"
+  },
+
+  "theme": "Theme",
+  "@theme": {
+    "description": "Theme section title"
+  },
+
+  "themeMode": "Appearance",
+  "@themeMode": {
+    "description": "Appearance mode selector"
+  },
+
+  "themeSystem": "System",
+  "@themeSystem": {
+    "description": "System theme"
+  },
+
+  "themeLight": "Light",
+  "@themeLight": {
+    "description": "Light theme"
+  },
+
+  "themeDark": "Dark",
+  "@themeDark": {
+    "description": "Dark theme"
+  },
+
+  "testNotificationTitle": "Test notifications",
+  "@testNotificationTitle": {
+    "description": "Title for the test notification button"
+  },
+
+  "testNotificationDescription": "Sends an immediate notification",
+  "@testNotificationDescription": {
+    "description": "Description for the test notification button"
   }
 }

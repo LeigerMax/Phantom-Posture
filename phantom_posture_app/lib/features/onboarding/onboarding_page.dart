@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../../flutter_gen/gen_l10n/app_localizations.dart';
+import '../../core/storage/locale_service.dart';
+import '../../core/providers/app_settings_provider.dart';
+import '../../widgets/language_selector.dart';
 import 'onboarding_data.dart';
 
 class OnboardingPage extends StatefulWidget {
@@ -36,6 +40,29 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   void _finishOnboarding() {
     Navigator.pushReplacementNamed(context, '/rhythm');
+  }
+
+  Future<void> _changeLanguage() async {
+    final currentLocale = await LocaleService.loadLocale();
+    if (!mounted) return;
+
+    final newLocale = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) => LanguageSelector(currentLocale: currentLocale),
+    );
+
+    if (newLocale != null) {
+      if (newLocale == 'system') {
+        await LocaleService.clearLocale();
+      } else {
+        await LocaleService.saveLocale(newLocale);
+      }
+      if (mounted) {
+        context.read<AppSettingsProvider>().setLocale(newLocale);
+      }
+    }
   }
 
   String _getLocalizedText(BuildContext context, String key) {
@@ -75,8 +102,13 @@ class _OnboardingPageState extends State<OnboardingPage> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.end,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
+                  IconButton(
+                    onPressed: _changeLanguage,
+                    icon: Icon(Icons.language, color: colorScheme.primary),
+                    tooltip: AppLocalizations.of(context)!.chooseLanguage,
+                  ),
                   if (_currentIndex < onboardingSteps.length - 1)
                     TextButton(
                       onPressed: _skip,
@@ -87,7 +119,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                    ),
+                    )
+                  else
+                    const SizedBox(width: 48), // Spacer to balance when Skip is hidden
                 ],
               ),
             ),

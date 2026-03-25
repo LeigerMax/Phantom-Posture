@@ -2,7 +2,28 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter/foundation.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
+import 'package:flutter/widgets.dart'; // added for WidgetsFlutterBinding
 import '../storage/local_storage.dart';
+import 'notification_scheduler.dart'; // added for background rescheduling
+
+@pragma('vm:entry-point')
+void notificationTapBackground(NotificationResponse notificationResponse) async {
+  debugPrint('Background action triggered: ${notificationResponse.actionId}');
+  if (notificationResponse.actionId == 'action_posture_done') {
+    WidgetsFlutterBinding.ensureInitialized();
+    try {
+      final progress = await LocalStorage.loadProgress();
+      if (progress != null) {
+        // Recalcule et reprogramme silencieusement
+        await NotificationScheduler.scheduleDay(progress);
+        debugPrint('✅ Background reschedule success');
+      }
+    } catch (e) {
+      debugPrint('❌ Background reschedule error: $e');
+    }
+  }
+}
+
 
 /// Service centralisé pour gérer les notifications locales
 ///
@@ -29,13 +50,30 @@ class NotificationService {
     const androidSettings = AndroidInitializationSettings(
       '@mipmap/ic_launcher',
     );
-    const iosSettings = DarwinInitializationSettings(
+    // Configurations pour l'action iOS en arrière-plan
+    final iosCategories = [
+      DarwinNotificationCategory(
+        'posture_category',
+        actions: [
+          DarwinNotificationAction.plain(
+            'action_posture_done',
+            "J'ai corrigé ma posture",
+            options: <DarwinNotificationActionOption>{
+              DarwinNotificationActionOption.destructive, // or any other option if needed
+            },
+          ),
+        ],
+      )
+    ];
+
+    final iosSettings = DarwinInitializationSettings(
       requestAlertPermission: true,
       requestBadgePermission: true,
       requestSoundPermission: true,
+      notificationCategories: iosCategories,
     );
 
-    const settings = InitializationSettings(
+    final settings = InitializationSettings(
       android: androidSettings,
       iOS: iosSettings,
     );
@@ -43,6 +81,7 @@ class NotificationService {
     await _plugin.initialize(
       settings,
       onDidReceiveNotificationResponse: _onNotificationTapped,
+      onDidReceiveBackgroundNotificationResponse: notificationTapBackground,
     );
 
     // Créer le canal Android (requis pour Android 8+)
@@ -81,6 +120,7 @@ class NotificationService {
     required String body,
     DateTime? scheduledDate,
     String? payload,
+    bool repeatDaily = false,
   }) async {
     if (!_initialized) {
       throw StateError(
@@ -101,12 +141,21 @@ class NotificationService {
       icon: '@mipmap/ic_launcher',
       playSound: soundEnabled,
       enableVibration: vibrationEnabled,
+      actions: <AndroidNotificationAction>[
+        const AndroidNotificationAction(
+          'action_posture_done',
+          "J'ai corrigé ma posture",
+          showsUserInterface: false, // Runs strictly in background
+          cancelNotification: true, // Auto-dismiss notification when clicked
+        ),
+      ],
     );
 
     final iosDetails = DarwinNotificationDetails(
       presentAlert: true,
       presentBadge: true,
       presentSound: soundEnabled,
+      categoryIdentifier: 'posture_category',
     );
 
     final details = NotificationDetails(
@@ -128,8 +177,9 @@ class NotificationService {
         uiLocalNotificationDateInterpretation:
             UILocalNotificationDateInterpretation.absoluteTime,
         payload: payload,
+        matchDateTimeComponents: repeatDaily ? DateTimeComponents.time : null,
       );
-      debugPrint('📅 Notification scheduled: $id at $scheduledDate');
+      debugPrint('📅 Notification scheduled: $id at $scheduledDate (Repeat Daily: $repeatDaily)');
     } else {
       await _plugin.show(id, title, body, details, payload: payload);
       debugPrint('🔔 Notification shown: $id');

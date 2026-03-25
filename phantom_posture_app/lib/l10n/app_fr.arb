@@ -364,6 +364,11 @@
     "description": "Description option langue système"
   },
 
+  "useDeviceTheme": "Utiliser l'apparence de votre appareil",
+  "@useDeviceTheme": {
+    "description": "Description option thème système"
+  },
+
   "languageChanged": "Langue changée avec succès",
   "@languageChanged": {
     "description": "Message succès changement langue"
@@ -392,5 +397,60 @@
   "notificationRhythm": "Rythme des rappels",
   "@notificationRhythm": {
     "description": "Rythme des rappels"
+  },
+
+  "resetProgress": "Remettre le compteur à zéro",
+  "@resetProgress": {
+    "description": "Bouton pour réinitialiser la progression (jour 1)"
+  },
+
+  "resetProgressConfirmTitle": "Remettre à zéro ?",
+  "@resetProgressConfirmTitle": {
+    "description": "Titre du dialogue de confirmation de réinitialisation"
+  },
+
+  "resetProgressConfirmDescription": "Ton parcours recommencera au jour 1. Ton rythme actuel sera conservé.",
+  "@resetProgressConfirmDescription": {
+    "description": "Description du dialogue de confirmation"
+  },
+
+  "progressResetSuccess": "Compteur remis à zéro",
+  "@progressResetSuccess": {
+    "description": "Message de succès lors de la réinitialisation"
+  },
+
+  "theme": "Thème",
+  "@theme": {
+    "description": "Titre de la section thème"
+  },
+
+  "themeMode": "Mode d'affichage",
+  "@themeMode": {
+    "description": "Sélecteur de mode d'affichage"
+  },
+
+  "themeSystem": "Système",
+  "@themeSystem": {
+    "description": "Thème système"
+  },
+
+  "themeLight": "Clair",
+  "@themeLight": {
+    "description": "Thème clair"
+  },
+
+  "themeDark": "Sombre",
+  "@themeDark": {
+    "description": "Thème sombre"
+  },
+
+  "testNotificationTitle": "Tester les notifications",
+  "@testNotificationTitle": {
+    "description": "Titre du bouton pour tester une notification"
+  },
+
+  "testNotificationDescription": "Envoie une notification immédiate",
+  "@testNotificationDescription": {
+    "description": "Description du bouton pour tester une notification"
   }
 }

@@ -1,16 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:provider/provider.dart';
 import 'core/notifications/notification_service.dart';
+import 'core/providers/app_settings_provider.dart';
 import 'core/storage/local_storage.dart';
-import 'core/storage/locale_service.dart';
 import 'features/dashboard/dashboard_page.dart';
 import 'features/onboarding/onboarding_page.dart';
 import 'features/onboarding/notification_rhythm_page.dart';
 import 'features/settings/settings_page.dart';
 import 'flutter_gen/gen_l10n/app_localizations.dart';
-
-// GlobalKey pour accéder à l'état de l'application et forcer le rebuild
-final GlobalKey<_PostureAppState> appKey = GlobalKey<_PostureAppState>();
 
 void main() async {
   // Nécessaire pour utiliser les plugins avant runApp
@@ -22,47 +20,29 @@ void main() async {
   // Demander les permissions (critique sur iOS, nécessaire Android 13+)
   await NotificationService.requestPermissions();
 
-  runApp(PostureApp(key: appKey));
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => AppSettingsProvider()),
+      ],
+      child: const PostureApp(),
+    ),
+  );
 }
 
-class PostureApp extends StatefulWidget {
+class PostureApp extends StatelessWidget {
   const PostureApp({super.key});
 
   @override
-  State<PostureApp> createState() => _PostureAppState();
-}
-
-class _PostureAppState extends State<PostureApp> {
-  Locale? _locale;
-
-  @override
-  void initState() {
-    super.initState();
-    _loadLocale();
-  }
-
-  Future<void> _loadLocale() async {
-    final savedLocale = await LocaleService.loadLocale();
-    if (savedLocale != null) {
-      setState(() {
-        _locale = Locale(savedLocale);
-      });
-    }
-  }
-
-  // Méthode pour recharger la langue depuis le storage
-  Future<void> reloadLocale() async {
-    await _loadLocale();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final settingsProvider = context.watch<AppSettingsProvider>();
+
     return MaterialApp(
       title: 'Phantom Posture',
       debugShowCheckedModeBanner: false,
 
       // Localizations
-      locale: _locale,
+      locale: settingsProvider.locale,
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
@@ -135,13 +115,9 @@ class _PostureAppState extends State<PostureApp> {
         ),
       ),
 
-      // Suivre le mode système automatiquement
-      themeMode: ThemeMode.system,
+      themeMode: settingsProvider.themeMode,
 
-      // Pour les tests : toujours démarrer sur l'onboarding
-      // Pour la prod : utiliser _InitialRouteResolver
-      home: const OnboardingPage(), // ← MODE TEST
-      //home: const _InitialRouteResolver(), // ← Décommenter pour la prod
+      home: const _InitialRouteResolver(), 
       routes: {
         '/onboarding': (_) => const OnboardingPage(),
         '/rhythm': (_) => const NotificationRhythmPage(),
@@ -153,8 +129,6 @@ class _PostureAppState extends State<PostureApp> {
 }
 
 /// Widget qui détermine la route initiale selon l'état de l'onboarding
-///
-/// ⚠️ Désactivé pour les tests - Voir home: const OnboardingPage() ci-dessus
 class _InitialRouteResolver extends StatelessWidget {
   const _InitialRouteResolver();
 

@@ -5,7 +5,10 @@ import '../../core/storage/locale_service.dart';
 import '../../models/notification_rhythm.dart';
 import '../../core/notifications/notification_scheduler.dart';
 import '../../widgets/custom_count_dialog.dart';
-
+import '../../widgets/language_selector.dart';
+import 'package:provider/provider.dart';
+import '../../core/providers/app_settings_provider.dart';
+import '../../models/user_progress.dart';
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
 
@@ -20,6 +23,7 @@ class _SettingsPageState extends State<SettingsPage> {
   bool _vibrationEnabled = true;
   int _silentModeStart = 22;
   int _silentModeEnd = 8;
+  String _themeMode = 'system';
 
   @override
   void initState() {
@@ -33,6 +37,7 @@ class _SettingsPageState extends State<SettingsPage> {
     final vibrationEnabled = await LocalStorage.isVibrationEnabled();
     final silentStart = await LocalStorage.getSilentModeStart();
     final silentEnd = await LocalStorage.getSilentModeEnd();
+    final themeMode = await LocalStorage.loadThemeMode();
 
     setState(() {
       _currentRhythm = rhythm;
@@ -40,6 +45,7 @@ class _SettingsPageState extends State<SettingsPage> {
       _vibrationEnabled = vibrationEnabled;
       _silentModeStart = silentStart;
       _silentModeEnd = silentEnd;
+      _themeMode = themeMode;
       _isLoading = false;
     });
   }
@@ -147,8 +153,9 @@ class _SettingsPageState extends State<SettingsPage> {
 
     final newLocale = await showModalBottomSheet<String>(
       context: context,
+      isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (context) => _LanguageSelector(currentLocale: currentLocale),
+      builder: (context) => LanguageSelector(currentLocale: currentLocale),
     );
 
     if (newLocale != null) {
@@ -159,38 +166,132 @@ class _SettingsPageState extends State<SettingsPage> {
       }
 
       if (mounted) {
-        // Recharger la langue dans l'application
-        final appState = context
-            .findAncestorStateOfType<State<StatefulWidget>>();
-        if (appState != null && appState.mounted) {
-          // Forcer le rebuild de toute l'application avec la nouvelle locale
-          await (appState as dynamic).reloadLocale();
-        }
+        // Recharger la langue dans l'application via le Provider
+        context.read<AppSettingsProvider>().setLocale(newLocale);
 
         // Informer l'utilisateur
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Row(
-                children: [
-                  const Icon(Icons.check_circle, color: Colors.white),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(AppLocalizations.of(context)!.languageChanged),
-                  ),
-                ],
-              ),
-              backgroundColor: Theme.of(context).colorScheme.primary,
-              behavior: SnackBarBehavior.floating,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-              duration: const Duration(seconds: 2),
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Row(
+              children: [
+                const Icon(Icons.check_circle, color: Colors.white),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(AppLocalizations.of(context)!.languageChanged),
+                ),
+              ],
             ),
-          );
-          setState(() {}); // Rafraîchir l'affichage
-        }
+            backgroundColor: Theme.of(context).colorScheme.primary,
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+            duration: const Duration(seconds: 2),
+          ),
+        );
       }
+    }
+  }
+
+  Future<void> _changeTheme() async {
+    final l10n = AppLocalizations.of(context)!;
+    
+    if (!mounted) return;
+
+    final newTheme = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) => _ThemeSelector(currentTheme: _themeMode),
+    );
+
+    if (newTheme != null && newTheme != _themeMode) {
+      if (mounted) {
+        context.read<AppSettingsProvider>().setThemeMode(newTheme);
+
+        setState(() {
+          _themeMode = newTheme;
+        });
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Row(
+               children: [
+                 const Icon(Icons.palette, color: Colors.white),
+                 const SizedBox(width: 12),
+                 Expanded(
+                   child: Text(l10n.themeMode),
+                 ),
+               ],
+            ),
+            backgroundColor: Theme.of(context).colorScheme.primary,
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+            duration: const Duration(seconds: 2),
+          ),
+        );
+      }
+    }
+  }
+
+  Future<void> _resetProgress() async {
+    final l10n = AppLocalizations.of(context)!;
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.resetProgressConfirmTitle),
+        content: Text(l10n.resetProgressConfirmDescription),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.error,
+              foregroundColor: Theme.of(context).colorScheme.onError,
+            ),
+            child: Text(l10n.confirm),
+          ),
+        ],
+      ),
+    );
+
+    if (confirm == true) {
+      if (!mounted) return;
+      setState(() => _isLoading = true);
+
+      // Créer une nouvelle progression (repart du jour 1)
+      final newProgress = UserProgress.newUser();
+      await LocalStorage.saveProgress(newProgress);
+
+      // Re-planifier les notifications avec la nouvelle progression
+      await NotificationScheduler.scheduleDay(newProgress);
+
+      if (!mounted) return;
+      setState(() => _isLoading = false);
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Row(
+            children: [
+              const Icon(Icons.refresh, color: Colors.white),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(l10n.progressResetSuccess),
+              ),
+            ],
+          ),
+          backgroundColor: Theme.of(context).colorScheme.primary,
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+        ),
+      );
     }
   }
 
@@ -326,7 +427,7 @@ class _SettingsPageState extends State<SettingsPage> {
                           setState(() => _soundEnabled = value);
                           await LocalStorage.setSoundEnabled(value);
 
-                          if (mounted) {
+                          if (context.mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
                                 content: Row(
@@ -393,7 +494,7 @@ class _SettingsPageState extends State<SettingsPage> {
                           setState(() => _vibrationEnabled = value);
                           await LocalStorage.setVibrationEnabled(value);
 
-                          if (mounted) {
+                          if (context.mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
                                 content: Row(
@@ -421,6 +522,43 @@ class _SettingsPageState extends State<SettingsPage> {
                               ),
                             );
                           }
+                        },
+                      ),
+
+                      Divider(height: 1, color: colorScheme.outlineVariant),
+
+                      // Test notification
+                      ListTile(
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 4,
+                        ),
+                        leading: Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: colorScheme.tertiaryContainer,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Icon(
+                            Icons.notifications_active_outlined,
+                            color: colorScheme.tertiary,
+                          ),
+                        ),
+                        title: Text(
+                          AppLocalizations.of(context)!.testNotificationTitle,
+                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                        subtitle: Text(
+                          AppLocalizations.of(context)!.testNotificationDescription,
+                          style: const TextStyle(fontSize: 13),
+                        ),
+                        trailing: Icon(
+                          Icons.send,
+                          size: 16,
+                          color: colorScheme.onSurfaceVariant,
+                        ),
+                        onTap: () {
+                          NotificationScheduler.sendTestNotification();
                         },
                       ),
                     ],
@@ -487,6 +625,56 @@ class _SettingsPageState extends State<SettingsPage> {
                 ),
                 const SizedBox(height: 32),
 
+                // Section Thème
+                Text(
+                  AppLocalizations.of(context)!.theme,
+                  style: textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: colorScheme.primary,
+                  ),
+                ),
+                const SizedBox(height: 16),
+
+                Container(
+                  decoration: BoxDecoration(
+                    border: Border.all(color: colorScheme.outlineVariant),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 8,
+                    ),
+                    leading: Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: colorScheme.secondaryContainer,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Icon(Icons.palette, color: colorScheme.secondary),
+                    ),
+                    title: Text(
+                      AppLocalizations.of(context)!.themeMode,
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    subtitle: Text(
+                      _themeMode == 'light'
+                          ? AppLocalizations.of(context)!.themeLight
+                          : _themeMode == 'dark'
+                              ? AppLocalizations.of(context)!.themeDark
+                              : AppLocalizations.of(context)!.themeSystem,
+                      style: const TextStyle(fontSize: 13),
+                    ),
+                    trailing: Icon(
+                      Icons.arrow_forward_ios,
+                      size: 16,
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                    onTap: _changeTheme,
+                  ),
+                ),
+                const SizedBox(height: 32),
+
                 // Section Informations
                 Text(
                   AppLocalizations.of(context)!.information,
@@ -526,9 +714,35 @@ class _SettingsPageState extends State<SettingsPage> {
                           style: const TextStyle(fontWeight: FontWeight.w600),
                         ),
                         subtitle: Text(
-                          AppLocalizations.of(context)!.version('1.0.0'),
+                          AppLocalizations.of(context)!.version('1.1.0'),
                           style: const TextStyle(fontSize: 13),
                         ),
+                      ),
+                      Divider(height: 1, color: colorScheme.outlineVariant),
+                      ListTile(
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 4,
+                        ),
+                        leading: Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: colorScheme.errorContainer,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Icon(
+                            Icons.restart_alt,
+                            color: colorScheme.error,
+                          ),
+                        ),
+                        title: Text(
+                          AppLocalizations.of(context)!.resetProgress,
+                          style: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            color: colorScheme.error,
+                          ),
+                        ),
+                        onTap: _resetProgress,
                       ),
                     ],
                   ),
@@ -778,11 +992,13 @@ class _RhythmOption extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return GestureDetector(
-      onTap: onTap,
+    return Semantics(
+      button: true,
+      selected: isSelected,
+      label: '$title, $description',
+      hint: 'Modifier ce paramètre',
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: isSelected
               ? colorScheme.primaryContainer
@@ -795,7 +1011,14 @@ class _RhythmOption extends StatelessWidget {
             width: isSelected ? 2 : 1,
           ),
         ),
-        child: Row(
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(16),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
           children: [
             Icon(
               icon,
@@ -840,6 +1063,9 @@ class _RhythmOption extends StatelessWidget {
             if (isSelected)
               Icon(Icons.check_circle, color: colorScheme.primary, size: 24),
           ],
+        ),
+            ),
+          ),
         ),
       ),
     );
@@ -1060,10 +1286,10 @@ class _SilentModeSelectorState extends State<_SilentModeSelector> {
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: colorScheme.secondaryContainer.withOpacity(0.3),
+                  color: colorScheme.secondaryContainer.withValues(alpha: 0.3),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: colorScheme.secondary.withOpacity(0.2),
+                    color: colorScheme.secondary.withValues(alpha: 0.2),
                   ),
                 ),
                 child: Row(
@@ -1109,24 +1335,22 @@ class _SilentModeSelectorState extends State<_SilentModeSelector> {
     );
   }
 }
+class _ThemeSelector extends StatefulWidget {
+  final String currentTheme;
 
-/// Widget de sélection de langue
-class _LanguageSelector extends StatefulWidget {
-  final String? currentLocale;
-
-  const _LanguageSelector({this.currentLocale});
+  const _ThemeSelector({required this.currentTheme});
 
   @override
-  State<_LanguageSelector> createState() => _LanguageSelectorState();
+  State<_ThemeSelector> createState() => _ThemeSelectorState();
 }
 
-class _LanguageSelectorState extends State<_LanguageSelector> {
+class _ThemeSelectorState extends State<_ThemeSelector> {
   late String _selected;
 
   @override
   void initState() {
     super.initState();
-    _selected = widget.currentLocale ?? 'system';
+    _selected = widget.currentTheme;
   }
 
   @override
@@ -1153,7 +1377,7 @@ class _LanguageSelectorState extends State<_LanguageSelector> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    AppLocalizations.of(context)!.chooseLanguage,
+                    AppLocalizations.of(context)!.themeMode,
                     style: textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -1167,36 +1391,36 @@ class _LanguageSelectorState extends State<_LanguageSelector> {
 
               const SizedBox(height: 16),
 
-              // Options de langue
-              _LanguageOption(
+              // Options de thème
+              SettingsOptionTile(
                 code: 'system',
-                name: AppLocalizations.of(context)!.systemLanguage,
-                subtitle: AppLocalizations.of(context)!.useDeviceLanguage,
-                icon: Icons.phone_android,
+                name: AppLocalizations.of(context)!.themeSystem,
+                subtitle: AppLocalizations.of(context)!.useDeviceTheme,
+                icon: Icons.brightness_auto,
                 isSelected: _selected == 'system',
                 onTap: () => setState(() => _selected = 'system'),
               ),
 
               const SizedBox(height: 12),
 
-              _LanguageOption(
-                code: 'fr',
-                name: AppLocalizations.of(context)!.languageFrench,
-                subtitle: 'French',
-                icon: Icons.language,
-                isSelected: _selected == 'fr',
-                onTap: () => setState(() => _selected = 'fr'),
+              SettingsOptionTile(
+                code: 'light',
+                name: AppLocalizations.of(context)!.themeLight,
+                subtitle: 'Light',
+                icon: Icons.light_mode,
+                isSelected: _selected == 'light',
+                onTap: () => setState(() => _selected = 'light'),
               ),
 
               const SizedBox(height: 12),
 
-              _LanguageOption(
-                code: 'en',
-                name: AppLocalizations.of(context)!.languageEnglish,
-                subtitle: 'English',
-                icon: Icons.language,
-                isSelected: _selected == 'en',
-                onTap: () => setState(() => _selected = 'en'),
+              SettingsOptionTile(
+                code: 'dark',
+                name: AppLocalizations.of(context)!.themeDark,
+                subtitle: 'Dark',
+                icon: Icons.dark_mode,
+                isSelected: _selected == 'dark',
+                onTap: () => setState(() => _selected = 'dark'),
               ),
 
               const SizedBox(height: 16),
@@ -1217,97 +1441,6 @@ class _LanguageSelectorState extends State<_LanguageSelector> {
               ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Widget d'option de langue
-class _LanguageOption extends StatelessWidget {
-  final String code;
-  final String name;
-  final String subtitle;
-  final IconData icon;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  const _LanguageOption({
-    required this.code,
-    required this.name,
-    required this.subtitle,
-    required this.icon,
-    required this.isSelected,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: isSelected
-              ? colorScheme.primaryContainer
-              : colorScheme.surface,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: isSelected
-                ? colorScheme.primary
-                : colorScheme.outlineVariant,
-            width: isSelected ? 2 : 1,
-          ),
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 48,
-              height: 48,
-              decoration: BoxDecoration(
-                color: isSelected
-                    ? colorScheme.primary.withOpacity(0.2)
-                    : colorScheme.surfaceContainerHighest,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              alignment: Alignment.center,
-              child: Icon(
-                icon,
-                color: isSelected
-                    ? colorScheme.primary
-                    : colorScheme.onSurfaceVariant,
-              ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    name,
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 16,
-                      color: isSelected ? colorScheme.primary : null,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    subtitle,
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            if (isSelected)
-              Icon(Icons.check_circle, color: colorScheme.primary),
-          ],
         ),
       ),
     );
