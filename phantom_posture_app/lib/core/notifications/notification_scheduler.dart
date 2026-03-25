@@ -12,6 +12,20 @@ import '../../models/user_progress.dart';
 /// - Respecter le mode silencieux (plage horaire personnalisée)
 /// - Annuler les anciennes notifications
 class NotificationScheduler {
+  /// Assure que les notifications sont planifiées au démarrage de l'app
+  static Future<void> rescheduleIfNeeded() async {
+    try {
+      final hasCompleted = await LocalStorage.hasCompletedOnboarding();
+      if (!hasCompleted) return;
+
+      final progress = await LocalStorage.loadProgress();
+      await scheduleDay(progress);
+      print('🔄 Notifications rescheduled on startup');
+    } catch (e) {
+      print('❌ Error during startup reschedule: $e');
+    }
+  }
+
   /// Planifie les notifications pour la journée en cours
   ///
   /// Stratégie :
@@ -65,9 +79,10 @@ class NotificationScheduler {
 
       // Répartir uniformément les notifications sur les heures autorisées
       final selectedHours = _selectOptimalHours(allowedHours, count);
+      final actualCount = selectedHours.length;
 
       // Planifier chaque notification
-      for (int i = 0; i < count; i++) {
+      for (int i = 0; i < actualCount; i++) {
         final hour = selectedHours[i];
 
         var scheduledTime = DateTime(
@@ -108,21 +123,22 @@ class NotificationScheduler {
   /// Exemple : silentStart=22, silentEnd=8
   /// → Heures autorisées : 8-21 (inclus)
   static List<int> _getAllowedHours(int silentStart, int silentEnd) {
-    final hours = <int>[];
+    if (silentStart == silentEnd) {
+      return List.generate(24, (i) => i);
+    }
 
-    if (silentStart < silentEnd) {
-      // Cas normal : 22h-8h → interdit 22-7, autorisé 8-21
-      for (int h = silentEnd; h < silentStart; h++) {
-        hours.add(h);
+    final hours = <int>[];
+    for (int h = 0; h < 24; h++) {
+      bool isSilent;
+      if (silentStart < silentEnd) {
+        // Mode silencieux "simple" (ex: 2h à 8h)
+        isSilent = h >= silentStart && h < silentEnd;
+      } else {
+        // Mode silencieux "à cheval" sur minuit (ex: 22h à 8h)
+        isSilent = h >= silentStart || h < silentEnd;
       }
-    } else if (silentStart > silentEnd) {
-      // Cas inversé : 8h-22h → interdit 8-21, autorisé 22-7 (nuit)
-      for (int h = silentEnd; h < silentStart; h++) {
-        hours.add(h);
-      }
-    } else {
-      // silentStart == silentEnd : pas de mode silencieux
-      for (int h = 0; h < 24; h++) {
+
+      if (!isSilent) {
         hours.add(h);
       }
     }
@@ -131,9 +147,11 @@ class NotificationScheduler {
   }
 
   /// Sélectionne les heures optimales pour répartir uniformément les notifications
+  ///
+  /// Si [count] dépasse le nombre d'heures disponibles, on retourne toutes les heures.
   static List<int> _selectOptimalHours(List<int> allowedHours, int count) {
     if (count >= allowedHours.length) {
-      return allowedHours.take(count).toList();
+      return List<int>.from(allowedHours);
     }
 
     final selectedHours = <int>[];

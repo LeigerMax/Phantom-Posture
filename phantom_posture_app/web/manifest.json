@@ -1,6 +1,6 @@
 {
-    "name": "phantom_posture_app",
-    "short_name": "phantom_posture_app",
+    "name": "Phantom Posture",
+    "short_name": "Phantom Posture",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

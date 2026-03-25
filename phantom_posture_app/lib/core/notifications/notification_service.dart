@@ -229,10 +229,10 @@ class NotificationService {
       final exactAlarmGranted = await androidImplementation
           ?.requestExactAlarmsPermission();
 
-      debugPrint('🔔 Notifications permission: ${notifGranted ?? true}');
-      debugPrint('⏰ Exact alarms permission: ${exactAlarmGranted ?? true}');
+      debugPrint('🔔 Notifications permission: ${notifGranted ?? "not requested"}');
+      debugPrint('⏰ Exact alarms permission: ${exactAlarmGranted ?? "not requested"}');
 
-      return (notifGranted ?? true) && (exactAlarmGranted ?? true);
+      return (notifGranted == true) && (exactAlarmGranted == true);
     }
 
     return true;

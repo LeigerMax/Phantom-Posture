@@ -714,7 +714,7 @@ class _SettingsPageState extends State<SettingsPage> {
                           style: const TextStyle(fontWeight: FontWeight.w600),
                         ),
                         subtitle: Text(
-                          AppLocalizations.of(context)!.version('1.1.0'),
+                          AppLocalizations.of(context)!.version('1.1.1'),
                           style: const TextStyle(fontSize: 13),
                         ),
                       ),

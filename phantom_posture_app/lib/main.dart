@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'core/notifications/notification_service.dart';
+import 'core/notifications/notification_scheduler.dart';
 import 'core/providers/app_settings_provider.dart';
 import 'core/storage/local_storage.dart';
 import 'features/dashboard/dashboard_page.dart';
@@ -19,6 +20,9 @@ void main() async {
 
   // Demander les permissions (critique sur iOS, nécessaire Android 13+)
   await NotificationService.requestPermissions();
+
+  // Re-planifier si nécessaire
+  await NotificationScheduler.rescheduleIfNeeded();
 
   runApp(
     MultiProvider(
